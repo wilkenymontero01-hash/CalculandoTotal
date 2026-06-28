@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Calculando el Total</title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+        <img src="assets/img/laptop2.png" alt="Laptop">
+
+        <h3>Laptop HP </h3>
+
+        <p>Precio base: $<span id="precio">400000</span></p>
+
+        <div class="cantidad">
+            <span>Cantidad: </span>
+            <span id="cantidad">0</span>
+
+            <button onclick="sumar()">+</button>
+            <button onclick="restar()">-</button>
+        </div>
+    </div>
+
+    <div class="total">
+        <h2>Total a pagar:</h2>
+        <h2>$<span id="total">0</span></h2>
+    </div>
+
+</div>
+
+<script src="assets/script.js"></script>
+
+</body>
+</html>
