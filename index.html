@@ -1,38 +1,79 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Calculando el Total</title>
-    <link rel="stylesheet" href="assets/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculando el total | Laptop HP</title>
+  <meta name="description" content="Configurador de compra: elige memoria, almacenamiento y garantía, aplica un cupón y mira el total con IVA, envío y cuotas en tiempo real.">
+  <meta name="theme-color" content="#fff5f8">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="./"><span class="dot" aria-hidden="true"></span> Keny Tech</a>
+      <nav aria-label="Pasos"><ol class="pasos"><li class="on">1 · Configura</li><li>2 · Revisa el total</li><li>3 · Reserva</li></ol></nav>
+    </div>
+  </header>
 
-<div class="container">
+  <main class="wrap grid">
+    <section class="prod" aria-labelledby="titulo">
+      <div class="foto">
+        <img id="foto" src="assets/img/laptop.webp" alt="Laptop HP rosada, vista frontal" width="1000" height="780">
+        <span class="sello">Nuevo</span>
+      </div>
+      <div class="info">
+        <p class="eyebrow">Laptop · 14 pulgadas</p>
+        <h1 id="titulo">Laptop HP</h1>
+        <p class="lead">Precio base <b id="base">$400.000</b>. Personaliza la configuración y el total se calcula al instante.</p>
 
-    <div class="card">
-        <img src="assets/img/laptop2.png" alt="Laptop">
+        <fieldset class="opc" id="g-ram"><legend>Memoria RAM</legend><div class="radios"></div></fieldset>
+        <fieldset class="opc" id="g-disco"><legend>Almacenamiento</legend><div class="radios"></div></fieldset>
+        <fieldset class="opc" id="g-gar"><legend>Garantía</legend><div class="radios"></div></fieldset>
 
-        <h3>Laptop HP </h3>
-
-        <p>Precio base: $<span id="precio">400000</span></p>
-
-        <div class="cantidad">
-            <span>Cantidad: </span>
-            <span id="cantidad">0</span>
-
-            <button onclick="sumar()">+</button>
-            <button onclick="restar()">-</button>
+        <div class="cant">
+          <span id="l-cant">Cantidad</span>
+          <div class="stepper" role="group" aria-labelledby="l-cant">
+            <button id="menos" type="button" aria-label="Quitar una unidad">−</button>
+            <output id="cantidad" aria-live="polite">1</output>
+            <button id="mas" type="button" aria-label="Agregar una unidad">+</button>
+          </div>
+          <small id="stock">Máximo 10 por compra</small>
         </div>
-    </div>
+      </div>
+    </section>
 
-    <div class="total">
-        <h2>Total a pagar:</h2>
-        <h2>$<span id="total">0</span></h2>
-    </div>
+    <aside class="resumen" aria-labelledby="t-res">
+      <h2 id="t-res">Resumen</h2>
+      <ul class="lineas" id="lineas"></ul>
 
-</div>
+      <form class="cupon" id="form-cupon" autocomplete="off">
+        <label for="cupon">¿Tienes un cupón?</label>
+        <div><input id="cupon" placeholder="Ej: KENY10" maxlength="20"><button type="submit">Aplicar</button></div>
+        <p id="msg-cupon" role="status"></p>
+      </form>
 
-<script src="assets/script.js"></script>
+      <div class="total">
+        <span>Total a pagar</span>
+        <strong>$<span id="total">0</span></strong>
+        <small id="iva"></small>
+      </div>
 
+      <label class="cuotas" for="cuotas"><span>Pagar en</span>
+        <select id="cuotas"></select>
+      </label>
+      <p class="cuota-txt" id="cuota-txt"></p>
+
+      <div class="acciones">
+        <a id="reservar" class="btn" href="#" target="_blank" rel="noopener">Reservar por mensaje</a>
+        <button id="copiar" class="btn ghost" type="button">Copiar resumen</button>
+        <button id="reset" class="link" type="button">Restablecer configuración</button>
+      </div>
+      <p class="nota">Proyecto de práctica: precios, cupones y cuotas son de demostración.</p>
+    </aside>
+  </main>
+
+  <footer class="foot wrap"><span>Hecho por <a href="https://github.com/wilkenymontero01-hash" target="_blank" rel="noopener">Wilkeny Montero</a></span><span>HTML · CSS · JavaScript</span></footer>
+  <script type="module" src="assets/js/app.js"></script>
 </body>
 </html>
